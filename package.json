@@ -1,0 +1,19 @@
+{
+  "name": "apr-firebase",
+  "version": "1.0.0",
+  "description": "APR Digital com Firebase e geração de PDF",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000"
+  },
+  "dependencies": {
+    "jspdf": "^2.5.1",
+    "html2canvas": "^1.4.1"
+  },
+  "devDependencies": {},
+  "keywords": ["apr", "firebase", "pdf"],
+  "author": "",
+  "license": "MIT"
+}
+

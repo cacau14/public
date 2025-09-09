@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APR - Análise Preliminar de Riscos - Equipe de Construção e Manutenção de RD</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Manifesto PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="apple-touch-icon" href="image 5.svg">
+    <!-- CDNs para geração de PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Botão de instalação do PWA -->
+        <div class="pwa-install-container">
+            <button id="pwa-install" class="pwa-install-button">📱 Instalar Aplicativo</button>
+        </div>
+        
+        <!-- Navegação por Abas -->
+        <div class="tab-navigation">
+            <button class="tab-button active" onclick="showTab('formulario')">📋 Formulário APR</button>
+            <button class="tab-button" onclick="showTab('pesquisa')">🔍 Pesquisar APRs</button>
+        </div>
+
+        <!-- Aba do Formulário -->
+        <div id="tab-formulario" class="tab-content active">
+            <header class="form-header">
+                <h1>APR - ANÁLISE PRELIMINAR DE RISCOS</h1>
+                <h2>EQUIPE DE CONSTRUÇÃO E MANUTENÇÃO DE RD</h2>
+            </header>
+
+        <div class="form-info">
+            <div class="info-row">
+                <div class="field-group">
+                    <label>Data:</label>
+                    <input type="date" id="data" name="data">
+                </div>
+                <div class="field-group">
+                    <label>Hora:</label>
+                    <input type="time" id="hora" name="hora">
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="field-group">
+                    <label>Doc Autorização:</label>
+                    <input type="text" id="doc_autorizacao" name="doc_autorizacao">
+                </div>
+                <div class="field-group">
+                    <label>Local:</label>
+                    <input type="text" id="local" name="local">
+                </div>
+            </div>
+            <div class="field-group full-width">
+                <label>Atividade:</label>
+                <input type="text" id="atividade" name="atividade">
+            </div>
+            <div class="info-row">
+                <div class="field-group">
+                    <label>Supervisor:</label>
+                    <input type="text" id="supervisor" name="supervisor">
+                </div>
+                <div class="field-group">
+                    <label>Encarregado:</label>
+                    <input type="text" id="encarregado" name="encarregado">
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Perguntas Preliminares -->
+        <div class="preliminary-questions">
+            <div class="question-row">
+                <span class="question">Todos os componentes da equipe estão reunidos para realizar a APR?</span>
+                <div class="radio-group">
+                    <label><input type="radio" name="equipe_reunida" value="sim"> Sim</label>
+                    <label><input type="radio" name="equipe_reunida" value="nao"> Não</label>
+                </div>
+                <span class="note">Paralizar o preenchimento e reunir todos da equipe.</span>
+            </div>
+
+            <div class="question-row">
+                <span class="question">A equipe conferiu o serviço a ser executado?</span>
+                <div class="radio-group">
+                    <label><input type="radio" name="servico_conferido" value="sim"> Sim</label>
+                    <label><input type="radio" name="servico_conferido" value="nao"> Não</label>
+                </div>
+                <span class="question">Este serviço requer apoio do Supervisor?</span>
+                <div class="radio-group">
+                    <label><input type="radio" name="apoio_supervisor" value="sim"> Sim</label>
+                    <label><input type="radio" name="apoio_supervisor" value="nao"> Não</label>
+                </div>
+            </div>
+
+            <div class="question-row">
+                <span class="question">Para atividades com luvas isolantes, todos fizeram teste com o insuflador?</span>
+                <div class="radio-group">
+                    <label><input type="radio" name="teste_luvas" value="sim"> Sim</label>
+                    <label><input type="radio" name="teste_luvas" value="nao"> Não</label>
+                </div>
+            </div>
+
+            <div class="question-row">
+                <span class="question">Todos da equipe estão bem fisicamente e psicologicamente?</span>
+                <div class="radio-group">
+                    <label><input type="radio" name="equipe_bem" value="sim"> Sim</label>
+                    <label><input type="radio" name="equipe_bem" value="nao"> Não</label>
+                </div>
+            </div>
+
+            <div class="smc-section">
+                <div class="smc-row">
+                    <span class="label">SMC:</span>
+                    <div class="radio-group">
+                        <label><input type="radio" name="smc" value="sim"> Sim, Câmera monitorando atividade</label>
+                        <label><input type="radio" name="smc" value="nao"> Não, Impossibilidade de monitoramento</label>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label>Motivo do não monitoramento da atividade:</label>
+                    <input type="text" id="motivo_nao_monitoramento" name="motivo_nao_monitoramento">
+                </div>
+            </div>
+
+            <div class="question-row">
+                <span class="question">Todos da equipe tem conhecimento sobre os procedimentos necessários para realizar a atividade de forma segura?</span>
+                <div class="radio-group">
+                    <label><input type="radio" name="conhecimento_procedimentos" value="sim"> Sim</label>
+                    <label><input type="radio" name="conhecimento_procedimentos" value="nao"> Não</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Risco Elétrico -->
+        <div class="risk-section">
+            <h3>RISCO ELÉTRICO</h3>
+            <div class="risk-header">
+                <span>MARQUE COM "X" NA COLUNA DO SIM QUANDO HOUVER RISCO</span>
+                <div class="columns">
+                    <span>SIM</span>
+                    <span>NÃO</span>
+                    <span>DESCREVA AS MEDIDAS DE CONTROLE ADOTADAS</span>
+                </div>
+            </div>
+            
+            <div class="risk-item">
+                <span class="risk-number">1</span>
+                <span class="risk-description">Existe o risco de contato acidental com barramento/cabo energizado?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_eletrico_1_sim">
+                    <input type="checkbox" name="risco_eletrico_1_nao">
+                    <textarea name="risco_eletrico_1_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">2</span>
+                <span class="risk-description">Existe o risco de curto-circuito (Fase-Terra / Fase-Fase)?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_eletrico_2_sim">
+                    <input type="checkbox" name="risco_eletrico_2_nao">
+                    <textarea name="risco_eletrico_2_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">3</span>
+                <span class="risk-description">Existe o risco de energização por uma descarga atmosférica?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_eletrico_3_sim">
+                    <input type="checkbox" name="risco_eletrico_3_nao">
+                    <textarea name="risco_eletrico_3_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">4</span>
+                <span class="risk-description">Existe o risco de energização por erro de manobra?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_eletrico_4_sim">
+                    <input type="checkbox" name="risco_eletrico_4_nao">
+                    <textarea name="risco_eletrico_4_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">5</span>
+                <span class="risk-description">Existe o risco de haver indução por circuitos energizados próximos (paralelos ou cruzamentos)?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_eletrico_5_sim">
+                    <input type="checkbox" name="risco_eletrico_5_nao">
+                    <textarea name="risco_eletrico_5_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">6</span>
+                <span class="risk-description">Existe o risco da presença de tensão elétrica indevida?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_eletrico_6_sim">
+                    <input type="checkbox" name="risco_eletrico_6_nao">
+                    <textarea name="risco_eletrico_6_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">7</span>
+                <span class="risk-description">Existe o risco de reenergização indevida?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_eletrico_7_sim">
+                    <input type="checkbox" name="risco_eletrico_7_nao">
+                    <textarea name="risco_eletrico_7_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">8</span>
+                <span class="risk-description">Existe o risco da Tensão de Passo, Toque e Transferência?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_eletrico_8_sim">
+                    <input type="checkbox" name="risco_eletrico_8_nao">
+                    <textarea name="risco_eletrico_8_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">9</span>
+                <span class="risk-description">Existe o risco de arco elétrico ou arco voltaico?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_eletrico_9_sim">
+                    <input type="checkbox" name="risco_eletrico_9_nao">
+                    <textarea name="risco_eletrico_9_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">10</span>
+                <span class="risk-description">Existe risco extra?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_eletrico_10_sim">
+                    <input type="checkbox" name="risco_eletrico_10_nao">
+                    <textarea name="risco_eletrico_10_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Risco de Quedas -->
+        <div class="risk-section">
+            <h3>RISCO DE QUEDAS</h3>
+            <div class="risk-header">
+                <span>MARQUE COM "X" NA COLUNA DO SIM QUANDO HOUVER RISCO</span>
+                <div class="columns">
+                    <span>SIM</span>
+                    <span>NÃO</span>
+                    <span>DESCREVA AS MEDIDAS DE CONTROLE ADOTADAS</span>
+                </div>
+            </div>
+            
+            <div class="risk-item">
+                <span class="risk-number">1</span>
+                <span class="risk-description">Existe o risco de queda com diferença de nível?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_quedas_1_sim">
+                    <input type="checkbox" name="risco_quedas_1_nao">
+                    <textarea name="risco_quedas_1_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">2</span>
+                <span class="risk-description">Existe o risco de queda ao subir/descer do veículo?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_quedas_2_sim">
+                    <input type="checkbox" name="risco_quedas_2_nao">
+                    <textarea name="risco_quedas_2_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">3</span>
+                <span class="risk-description">Existe o risco de queda de escada?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_quedas_3_sim">
+                    <input type="checkbox" name="risco_quedas_3_nao">
+                    <textarea name="risco_quedas_3_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">4</span>
+                <span class="risk-description">Existe o risco de queda de material / ferramenta?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_quedas_4_sim">
+                    <input type="checkbox" name="risco_quedas_4_nao">
+                    <textarea name="risco_quedas_4_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">5</span>
+                <span class="risk-description">Existe o risco de queda no mesmo nível?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_quedas_5_sim">
+                    <input type="checkbox" name="risco_quedas_5_nao">
+                    <textarea name="risco_quedas_5_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">6</span>
+                <span class="risk-description">Existe risco extra?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_quedas_6_sim">
+                    <input type="checkbox" name="risco_quedas_6_nao">
+                    <textarea name="risco_quedas_6_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Risco Relacionados às Ferramentas -->
+        <div class="risk-section">
+            <h3>RISCO RELACIONADOS ÀS FERRAMENTAS DE TRABALHO</h3>
+            <div class="risk-header">
+                <span>MARQUE COM "X" NA COLUNA DO SIM QUANDO HOUVER RISCO</span>
+                <div class="columns">
+                    <span>SIM</span>
+                    <span>NÃO</span>
+                    <span>DESCREVA AS MEDIDAS DE CONTROLE ADOTADAS</span>
+                </div>
+            </div>
+            
+            <div class="risk-item">
+                <span class="risk-number">1</span>
+                <span class="risk-description">Existe o risco da ferramenta está indisponível?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_ferramentas_1_sim">
+                    <input type="checkbox" name="risco_ferramentas_1_nao">
+                    <textarea name="risco_ferramentas_1_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">2</span>
+                <span class="risk-description">Existe o risco da ferramenta está danificada?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_ferramentas_2_sim">
+                    <input type="checkbox" name="risco_ferramentas_2_nao">
+                    <textarea name="risco_ferramentas_2_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">3</span>
+                <span class="risk-description">Existe o risco da ferramenta está inadequada?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_ferramentas_3_sim">
+                    <input type="checkbox" name="risco_ferramentas_3_nao">
+                    <textarea name="risco_ferramentas_3_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">4</span>
+                <span class="risk-description">Existe risco extra?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_ferramentas_4_sim">
+                    <input type="checkbox" name="risco_ferramentas_4_nao">
+                    <textarea name="risco_ferramentas_4_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Risco de Movimentação de Cargas -->
+        <div class="risk-section">
+            <h3>RISCO DE MOVIMENTAÇÃO DE CARGAS</h3>
+            <div class="risk-header">
+                <span>MARQUE COM "X" NA COLUNA DO SIM QUANDO HOUVER RISCO</span>
+                <div class="columns">
+                    <span>SIM</span>
+                    <span>NÃO</span>
+                    <span>DESCREVA AS MEDIDAS DE CONTROLE ADOTADAS</span>
+                </div>
+            </div>
+            
+            <div class="risk-item">
+                <span class="risk-number">1</span>
+                <span class="risk-description">Existência de outros trabalhos no local da movimentação</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_cargas_1_sim">
+                    <input type="checkbox" name="risco_cargas_1_nao">
+                    <textarea name="risco_cargas_1_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">2</span>
+                <span class="risk-description">Existe risco de queda de material / ferramenta?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_cargas_2_sim">
+                    <input type="checkbox" name="risco_cargas_2_nao">
+                    <textarea name="risco_cargas_2_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">3</span>
+                <span class="risk-description">Existe risco da carga estar além do limite de capacidade do equipamento?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_cargas_3_sim">
+                    <input type="checkbox" name="risco_cargas_3_nao">
+                    <textarea name="risco_cargas_3_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">4</span>
+                <span class="risk-description">Existe risco de transporte inadequado de equipamentos (escada, outros)?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_cargas_4_sim">
+                    <input type="checkbox" name="risco_cargas_4_nao">
+                    <textarea name="risco_cargas_4_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">5</span>
+                <span class="risk-description">Existe o risco de tombamento do veículo, equipamento?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_cargas_5_sim">
+                    <input type="checkbox" name="risco_cargas_5_nao">
+                    <textarea name="risco_cargas_5_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">6</span>
+                <span class="risk-description">Existe risco dos acessórios estarem com problemas (cintas, cordas, gancho, outros)?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_cargas_6_sim">
+                    <input type="checkbox" name="risco_cargas_6_nao">
+                    <textarea name="risco_cargas_6_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">7</span>
+                <span class="risk-description">Existe risco de realizar a atividade com uma postura inadequada (movimentação manual)?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_cargas_7_sim">
+                    <input type="checkbox" name="risco_cargas_7_nao">
+                    <textarea name="risco_cargas_7_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">8</span>
+                <span class="risk-description">Existe risco extra?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_cargas_8_sim">
+                    <input type="checkbox" name="risco_cargas_8_nao">
+                    <textarea name="risco_cargas_8_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Risco Ergonômicos / Traumas -->
+        <div class="risk-section">
+            <h3>RISCO ERGONÔMICOS / TRAUMAS</h3>
+            <div class="risk-header">
+                <span>MARQUE COM "X" NA COLUNA DO SIM QUANDO HOUVER RISCO</span>
+                <div class="columns">
+                    <span>SIM</span>
+                    <span>NÃO</span>
+                    <span>DESCREVA AS MEDIDAS DE CONTROLE ADOTADAS</span>
+                </div>
+            </div>
+            
+            <div class="risk-item">
+                <span class="risk-number">1</span>
+                <span class="risk-description">Existe o risco da atividade gerar lesão muscular / articulação (ombro, lombar, pescoço)?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_ergonomicos_1_sim">
+                    <input type="checkbox" name="risco_ergonomicos_1_nao">
+                    <textarea name="risco_ergonomicos_1_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">2</span>
+                <span class="risk-description">Existe o risco de ocorrer pancada, machucado, lesão leve e fraturas durante a atividade?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_ergonomicos_2_sim">
+                    <input type="checkbox" name="risco_ergonomicos_2_nao">
+                    <textarea name="risco_ergonomicos_2_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">3</span>
+                <span class="risk-description">Existe risco extra?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_ergonomicos_3_sim">
+                    <input type="checkbox" name="risco_ergonomicos_3_nao">
+                    <textarea name="risco_ergonomicos_3_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Riscos de Trânsito -->
+        <div class="risk-section">
+            <h3>RISCOS DE TRÂNSITO DE VEÍCULOS E PEDESTRES</h3>
+            <div class="risk-header">
+                <span>MARQUE COM "X" NA COLUNA DO SIM QUANDO HOUVER RISCO</span>
+                <div class="columns">
+                    <span>SIM</span>
+                    <span>NÃO</span>
+                    <span>DESCREVA AS MEDIDAS DE CONTROLE ADOTADAS</span>
+                </div>
+            </div>
+            
+            <div class="risk-item">
+                <span class="risk-number">1</span>
+                <span class="risk-description">Existe o risco de atropelamento?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_transito_1_sim">
+                    <input type="checkbox" name="risco_transito_1_nao">
+                    <textarea name="risco_transito_1_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">2</span>
+                <span class="risk-description">Existe o risco de colisão de veículos?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_transito_2_sim">
+                    <input type="checkbox" name="risco_transito_2_nao">
+                    <textarea name="risco_transito_2_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">3</span>
+                <span class="risk-description">Existe o risco da carga/lança (guindauto) encostar em parte energizada?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_transito_3_sim">
+                    <input type="checkbox" name="risco_transito_3_nao">
+                    <textarea name="risco_transito_3_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">4</span>
+                <span class="risk-description">Existe risco do veículo se deslocar de forma acidental?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_transito_4_sim">
+                    <input type="checkbox" name="risco_transito_4_nao">
+                    <textarea name="risco_transito_4_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">5</span>
+                <span class="risk-description">Existe o risco da carga cair sobre algo/alguém?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_transito_5_sim">
+                    <input type="checkbox" name="risco_transito_5_nao">
+                    <textarea name="risco_transito_5_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">6</span>
+                <span class="risk-description">Existe o risco de queda em função do piso/solo estar irregular ou escorregadio?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_transito_6_sim">
+                    <input type="checkbox" name="risco_transito_6_nao">
+                    <textarea name="risco_transito_6_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">7</span>
+                <span class="risk-description">Existe risco extra?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_transito_7_sim">
+                    <input type="checkbox" name="risco_transito_7_nao">
+                    <textarea name="risco_transito_7_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Demais Riscos -->
+        <div class="risk-section">
+            <h3>ESPAÇO DESTINADO A DEMAIS RISCOS ENCONTRADOS E MEDIDAS ADOTADAS</h3>
+            <div class="risk-header">
+                <span>MARQUE COM "X" NA COLUNA DO SIM QUANDO HOUVER RISCO</span>
+                <div class="columns">
+                    <span>SIM</span>
+                    <span>NÃO</span>
+                    <span>DESCREVA AS MEDIDAS DE CONTROLE ADOTADAS</span>
+                </div>
+            </div>
+            
+            <div class="risk-item">
+                <span class="risk-number">1</span>
+                <span class="risk-description">Existe o risco de ataque de animais, insetos ou animais peçonhentos?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_demais_1_sim">
+                    <input type="checkbox" name="risco_demais_1_nao">
+                    <textarea name="risco_demais_1_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">2</span>
+                <span class="risk-description">Existe o risco provocado pela radiação solar?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_demais_2_sim">
+                    <input type="checkbox" name="risco_demais_2_nao">
+                    <textarea name="risco_demais_2_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+
+            <div class="risk-item">
+                <span class="risk-number">3</span>
+                <span class="risk-description">Existe risco extra?</span>
+                <div class="risk-controls">
+                    <input type="checkbox" name="risco_demais_3_sim">
+                    <input type="checkbox" name="risco_demais_3_nao">
+                    <textarea name="risco_demais_3_medidas" class="medidas-input"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Desenergização -->
+        <div class="desenergizacao-section">
+            <h3>EM CASO DE DESENERGIZAÇÃO, PREENCHER COM OS SEGUINTES DADOS</h3>
+            
+            <div class="responsavel-row">
+                <span class="responsavel-label">Quem será o responsável pela constatação da ausência de tensão?</span>
+                <div class="responsavel-fields">
+                    <div class="field-group">
+                        <label>Matrícula:</label>
+                        <input type="text" name="responsavel_tensao_matricula">
+                    </div>
+                    <div class="field-group">
+                        <label>Nome:</label>
+                        <input type="text" name="responsavel_tensao_nome">
+                    </div>
+                    <div class="field-group">
+                        <label>Assinatura:</label>
+                        <input type="text" name="responsavel_tensao_assinatura">
+                    </div>
+                </div>
+            </div>
+
+            <div class="responsavel-row">
+                <span class="responsavel-label">Quem será o responsável pela instalação do aterramento temporário?</span>
+                <div class="responsavel-fields">
+                    <div class="field-group">
+                        <label>Matrícula:</label>
+                        <input type="text" name="responsavel_aterramento_matricula">
+                    </div>
+                    <div class="field-group">
+                        <label>Nome:</label>
+                        <input type="text" name="responsavel_aterramento_nome">
+                    </div>
+                    <div class="field-group">
+                        <label>Assinatura:</label>
+                        <input type="text" name="responsavel_aterramento_assinatura">
+                    </div>
+                </div>
+            </div>
+
+            <div class="responsavel-row">
+                <span class="responsavel-label">Quem será o responsável pela abertura do circuito?</span>
+                <div class="responsavel-fields">
+                    <div class="field-group">
+                        <label>Matrícula:</label>
+                        <input type="text" name="responsavel_abertura_matricula">
+                    </div>
+                    <div class="field-group">
+                        <label>Nome:</label>
+                        <input type="text" name="responsavel_abertura_nome">
+                    </div>
+                    <div class="field-group">
+                        <label>Assinatura:</label>
+                        <input type="text" name="responsavel_abertura_assinatura">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Análise Final -->
+        <div class="analise-final">
+            <h3>APÓS A ANÁLISE O SERVIÇO OFERECE SEGURANÇA PARA SER EXECUTADO?</h3>
+            <div class="seguranca-opcoes">
+                <label><input type="radio" name="servico_seguro" value="sim"> Sim</label>
+                <label><input type="radio" name="servico_seguro" value="nao"> Não, direito de recusa - NR-1 (Justificar)</label>
+            </div>
+            <div class="field-group">
+                <label>Justificativa:</label>
+                <textarea name="justificativa" rows="3"></textarea>
+            </div>
+            
+            <div class="declaracao">
+                <label>
+                    <input type="checkbox" name="declaracao_conhecimento">
+                    MARCAR X SE Declaro ter tomado conhecimento dos riscos identificados e aplicado todas as medidas de controle nesta APR.
+                </label>
+            </div>
+        </div>
+<!-- =============================================== -->
+<!-- NOVA SEÇÃO DE ASSINATURAS DIGITAIS -->
+<!-- =============================================== -->
+<div class="assinaturas-digitais-section">
+    <h3>ASSINATURAS DOS COLABORADORES</h3>
+    <p>Os colaboradores listados na tabela acima devem assinar no espaço abaixo.</p>
+    <div class="drawing-area">
+        <canvas id="assinaturas-canvas" width="650" height="400"></canvas>
+    </div>
+    <div class="canvas-controls">
+        <button type="button" onclick="clearCanvas('assinaturas-canvas')" class="btn btn-sm btn-danger">Limpar Assinaturas</button>
+    </div>
+</div>
+<!-- =============================================== -->
+<!-- NOVA SEÇÃO DE FOTO DE VALIDAÇÃO -->
+<!-- =============================================== -->
+<div class="photo-upload-section">
+    <h3>FOTO DA EQUIPE</h3>
+    <p>Adicione uma foto da equipe no local da atividade.</p>
+    
+    <div class="photo-uploader">
+        <div id="foto-preview-container">
+            <img id="photo-preview" alt="Pré-visualização da foto" style="display: none;">
+        </div>
+
+        <label for="photo-input" class="upload-area">
+            <div class="upload-text">
+                <span>Clique para tirar uma foto</span>
+                <small>Use a câmera do dispositivo</small>
+            </div>
+        </label>
+        
+        <input type="file" id="photo-input" name="foto_local" accept="image/*" capture="camera" style="display: none;">
+    </div>
+</div>
+<!-- =============================================== -->
+
+<!-- NOVO: Adicione este container para a pré-visualização -->
+<div id="foto-preview-container" style="margin-top: 10px; display: none;">
+    <p><strong>Foto atual:</strong></p>
+    <img id="foto-preview" src="" alt="Pré-visualização da foto" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 5px;">
+    <small>Para substituir, basta tirar uma nova foto.</small>
+</div>
+<!-- =============================================== -->
+        <!-- Tabela de Assinaturas -->
+        <div class="assinaturas-section">
+            <table class="assinaturas-table">
+                <thead>
+                    <tr>
+                        <th>GUARDIÃO</th>
+                        <th>MATRÍCULA</th>
+                        <th>NOME</th>
+                        <th>FUNÇÃO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="text" name="guardiao_1"></td>
+                        <td><input type="text" name="matricula_1"></td>
+                        <td><input type="text" name="nome_1"></td>
+                        <td><input type="text" name="funcao_1"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" name="guardiao_2"></td>
+                        <td><input type="text" name="matricula_2"></td>
+                        <td><input type="text" name="nome_2"></td>
+                        <td><input type="text" name="funcao_2"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" name="guardiao_3"></td>
+                        <td><input type="text" name="matricula_3"></td>
+                        <td><input type="text" name="nome_3"></td>
+                        <td><input type="text" name="funcao_3"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" name="guardiao_4"></td>
+                        <td><input type="text" name="matricula_4"></td>
+                        <td><input type="text" name="nome_4"></td>
+                        <td><input type="text" name="funcao_4"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <!-- Seção Unifilar/Croqui -->
+        <div class="unifilar-section">
+            <h3>UNIFILAR / CRÓQUI</h3>
+            <p>PARA DESENERGIZAÇÃO, INDICAR PONTOS DE ABERTURA E DE ATERRAMENTO</p>
+            <div class="drawing-area">
+                <canvas id="unifilar-canvas" width="650" height="400"></canvas>
+            </div>
+        </div>
+
+        <!-- Observações Gerais -->
+        <div class="observacoes-section">
+            <h3>Observações Gerais dos Colaboradores</h3>
+            <textarea name="observacoes_gerais" rows="4" placeholder="Digite aqui as observações gerais..."></textarea>
+        </div>
+
+        <!-- Equipamentos de Proteção -->
+        <div class="equipamentos-section">
+            <h3>PRINCIPAIS EQUIPAMENTOS DE PROTEÇÃO</h3>
+            <div class="equipamentos-grid">
+                <div class="equipamento-group">
+                    <label><input type="checkbox" name="epi_aterramento"> Aterramento</label>
+                    <label><input type="checkbox" name="epi_botina"> Botina de segurança</label>
+                    <label><input type="checkbox" name="epi_capacete"> Capacete de segurança</label>
+                    <label><input type="checkbox" name="epi_cinturao"> Cinturão de segurança</label>
+                    <label><input type="checkbox" name="epi_talabarte"> Talabarte</label>
+                </div>
+                <div class="equipamento-group">
+                    <label><input type="checkbox" name="epi_cobertura"> Cobertura isolante</label>
+                    <label><input type="checkbox" name="epi_colete"> Colete refletivo</label>
+                    <label><input type="checkbox" name="epi_conjunto"> Conjunto de resgate</label>
+                    <label><input type="checkbox" name="epi_detector"> Detector de tensão</label>
+                    <label><input type="checkbox" name="epi_balaclava"> Balaclava</label>
+                </div>
+                <div class="equipamento-group">
+                    <label><input type="checkbox" name="epi_fardamento"> Fardamento anti chamas</label>
+                    <label><input type="checkbox" name="epi_linha"> Linha de vida</label>
+                    <label><input type="checkbox" name="epi_luvas"> Luvas isolantes</label>
+                    <label><input type="checkbox" name="epi_mangas"> Mangas isolantes</label>
+                    <label><input type="checkbox" name="epi_oculos"> Óculos de segurança</label>
+                </div>
+                <div class="equipamento-group">
+                    <label><input type="checkbox" name="epi_trava"> Trava quedas</label>
+                    <label><input type="checkbox" name="epi_perneira"> Perneira</label>
+                    <div class="field-group">
+                        <label>Outros:</label>
+                        <input type="text" name="epi_outros">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Observações Relevantes -->
+        <div class="observacoes-relevantes">
+            <h3>OBSERVAÇÕES RELEVANTES</h3>
+            <div class="observacoes-grid">
+                <div class="observacao-categoria">
+                    <h4>RISCO ELÉTRICO</h4>
+                    <ul>
+                        <li>Sinalizar e delimitar a área de trabalho</li>
+                        <li>Abrir com corte visível</li>
+                        <li>Limitar mec.- Instalar placa de sinal. Verificar</li>
+                        <li>Verificar ausência de tensão</li>
+                        <li>Aterrar (lado Fonte - lado carga)</li>
+                        <li>Manter distância de segurança</li>
+                        <li>Proteger os pontos vivos</li>
+                        <li>Utilização do loadbuster (manobra)</li>
+                        <li>Utilizar EPC\'s específicos</li>
+                        <li>Utilizar EPI\'s específicos</li>
+                        <li>Utilizar placa de sinalização</li>
+                        <li>Instalar Aterramento no guindauto</li>
+                    </ul>
+                </div>
+                <div class="observacao-categoria">
+                    <h4>RISCO FERRAMENTAL</h4>
+                    <ul>
+                        <li>Verificar tipo/dimensionamento adequado da ferramenta</li>
+                        <li>Realizar check-list antes de sair</li>
+                        <li>Verificar / testar ferramentas</li>
+                        <li>Verificar validade dos testes de isolamento</li>
+                        <li>Limpar e retirar a umidade das ferramentas isoladas, bastões e varas de manobra</li>
+                    </ul>
+                </div>
+                <div class="observacao-categoria">
+                    <h4>RISCO ERGONÔMICO</h4>
+                    <ul>
+                        <li>Manuseio correto e adequado das ferramentas e equipamentos.</li>
+                        <li>Manter a postura correta</li>
+                    </ul>
+                </div>
+                <div class="observacao-categoria">
+                    <h4>RISCO DE QUEDAS</h4>
+                    <ul>
+                        <li>Amarrar escada(topo e centro)</li>
+                        <li>Analisar integridade da estrutura</li>
+                        <li>Apoiar no solo a sapata da escada</li>
+                        <li>Estaiar poste</li>
+                        <li>Instalar conjunto de resgate</li>
+                    </ul>
+                </div>
+                <div class="observacao-categoria">
+                    <h4>RISCO DE COLISÃO/CARGAS</h4>
+                    <ul>
+                        <li>Acionar freio de mão do veículo</li>
+                        <li>Analisar ambiente de trabalho</li>
+                        <li>Calçar o veículo</li>
+                        <li>Isolar a área de trabalho</li>
+                        <li>Sinalizar área de trabalho</li>
+                    </ul>
+                </div>
+                <div class="observacao-categoria">
+                    <h4>DEMAIS RISCOS</h4>
+                    <ul>
+                        <li>Utilizar perneiras e vestimentas específicas</li>
+                        <li>Realizar checklist do veículo</li>
+                        <li>Utilizar calços adequados para as sapatas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="form-actions">
+            <button type="button" id="save-form" class="btn btn-primary">
+                💾 Salvar Formulário no Firebase
+            </button>
+            <button type="button" id="generate-pdf" class="btn btn-success">
+                📄 Gerar e Baixar PDF
+            </button>
+            <button type="button" id="clear-form" class="btn btn-warning">
+                🧹 Limpar Formulário
+            </button>
+            <button type="button" id="load-forms" class="btn btn-info">
+                📋 Carregar Formulários Salvos
+            </button>
+        </div>
+
+        </div>
+
+        <!-- Aba de Pesquisa -->
+        <div id="tab-pesquisa" class="tab-content">
+            <!-- Seção de Login -->
+            <div id="login-section" class="login-section">
+                <div class="login-card">
+                    <h2>🔐 Acesso à Pesquisa de APRs</h2>
+                    <p>Digite a senha para acessar a funcionalidade de pesquisa:</p>
+                    <div class="login-form">
+                        <input type="password" id="search-password" placeholder="Digite a senha" class="password-input">
+                        <button onclick="authenticateSearch()" class="btn btn-primary">Entrar</button>
+                    </div>
+                    <div id="login-error" class="error-message" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Seção de Pesquisa (oculta inicialmente) -->
+            <div id="search-section" class="search-section" style="display: none;">
+                <div class="search-header">
+                    <h2>🔍 Pesquisar APRs</h2>
+                    <button onclick="logoutSearch()" class="btn btn-danger btn-sm">🚪 Sair</button>
+                </div>
+
+                <div class="search-filters">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Supervisor:</label>
+                            <input type="text" id="filter-supervisor" placeholder="Nome do supervisor">
+                        </div>
+                        <div class="filter-group">
+                            <label>Encarregado:</label>
+                            <input type="text" id="filter-encarregado" placeholder="Nome do encarregado">
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Data Inicial:</label>
+                            <input type="date" id="filter-data-inicio">
+                        </div>
+                        <div class="filter-group">
+                            <label>Data Final:</label>
+                            <input type="date" id="filter-data-fim">
+                        </div>
+                    </div>
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Local:</label>
+                            <input type="text" id="filter-local" placeholder="Local da atividade">
+                        </div>
+                        <div class="filter-group">
+                            <label>Atividade:</label>
+                            <input type="text" id="filter-atividade" placeholder="Tipo de atividade">
+                        </div>
+                    </div>
+                    <div class="search-actions">
+                        <button onclick="searchAPRs()" class="btn btn-primary">🔍 Pesquisar</button>
+                        <button onclick="clearSearchFilters()" class="btn btn-warning">🧹 Limpar Filtros</button>
+                    </div>
+                </div>
+
+                <div id="search-results" class="search-results">
+                    <div class="results-header">
+                        <h3>Resultados da Pesquisa</h3>
+                        <span id="results-count" class="results-count">0 resultados encontrados</span>
+                    </div>
+                    <div id="results-list" class="results-list">
+                        <!-- Resultados serão inseridos aqui dinamicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para exibir formulários salvos -->
+        <div id="modal-forms" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Formulários Salvos</h2>
+                <div id="forms-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    
+    <!-- Registro do Service Worker para PWA -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker registrado com sucesso:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Falha ao registrar o Service Worker:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
+
+
